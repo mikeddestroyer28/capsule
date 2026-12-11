@@ -1,0 +1,114 @@
+/* ---------- JAVAS PRESENCE (orb + captions) ---------- */
+.javas-presence {
+  position: fixed;
+  left: 24px;
+  bottom: 118px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  animation: fadeUp 1s 1s ease backwards;
+}
+
+.javas-orb {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.orb-core {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c9d3ff 35%, #8f7cff 70%, #5de6d2 100%);
+  box-shadow: 0 0 22px rgba(143, 124, 255, 0.8), 0 0 50px rgba(93, 230, 210, 0.35);
+  animation: breathe 4.5s ease-in-out infinite;
+  transition: filter 0.4s;
+}
+
+.orb-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(190, 205, 255, 0.45);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.javas-presence.speaking .orb-ring {
+  animation: orbring 1.8s ease-out infinite;
+}
+
+.javas-presence.speaking .orb-ring.r2 {
+  animation-delay: 0.6s;
+}
+
+.javas-presence.captions .orb-core {
+  filter: hue-rotate(-30deg) saturate(0.8);
+}
+
+.javas-presence.quiet .orb-core {
+  filter: grayscale(0.9) brightness(0.5);
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.14); }
+}
+
+@keyframes orbring {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.javas-caption {
+  max-width: min(440px, 62vw);
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(4, 6, 15, 0.55);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.javas-presence.has-caption .javas-caption,
+.javas-presence.show-label .javas-caption {
+  opacity: 1;
+  transform: none;
+}
+
+.jc-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.58rem;
+  color: var(--aurora);
+}
+
+.jc-text {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #eaf0ff;
+}
+
+@media (max-width: 900px) {
+  .javas-presence {
+    left: 14px;
+    bottom: 96px;
+  }
+  .jc-text {
+    font-size: 0.92rem;
+  }
+}

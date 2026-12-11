@@ -1,0 +1,103 @@
+/* ---------- the three home cards: their own frame, so the pictures always fit ---------- */
+.kprints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 34px;
+  box-sizing: border-box;
+  max-width: 1220px;
+  margin: 0 auto 56px;
+  padding: 0 20px;
+}
+
+.kwrap {
+  flex: 0 0 auto;
+  width: 330px;
+  margin-top: 22px;
+}
+
+.kwrap.mid {
+  width: 400px;
+  margin-top: 0;
+}
+
+.kcard {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(190, 205, 255, 0.18);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(190, 205, 255, 0.09), rgba(190, 205, 255, 0.03));
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  transform: rotate(var(--r));
+  animation: kfloat 7s ease-in-out infinite;
+  animation-delay: var(--f);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.kcard:hover {
+  border-color: rgba(190, 205, 255, 0.4);
+  box-shadow: 0 30px 80px -20px rgba(143, 124, 255, 0.55);
+}
+
+@keyframes kfloat {
+  0%, 100% { transform: rotate(var(--r)) translateY(0); }
+  50%      { transform: rotate(var(--r)) translateY(-10px); }
+}
+
+.k-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #070a1c;
+}
+
+.k-body {
+  padding: 16px 6px 6px;
+}
+
+.k-title {
+  margin-bottom: 8px;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.k-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.62rem;
+  color: var(--silver);
+}
+
+.k-meta span:first-child {
+  color: var(--aurora);
+}
+
+.kcard .polaroid img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transform: none;
+}
+
+@media (max-width: 1180px) {
+  .kwrap,
+  .kwrap.mid {
+    width: min(100%, 380px);
+    margin-top: 0;
+  }
+}

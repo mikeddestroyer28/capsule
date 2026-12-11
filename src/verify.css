@@ -1,0 +1,167 @@
+/* ---------- email step: welcome back + waiting for the link ---------- */
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+  max-width: 780px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.who .mono {
+  font-size: 0.66rem;
+  color: var(--aurora);
+}
+
+.who b {
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  word-break: break-all;
+}
+
+.who .ok {
+  margin-left: auto;
+  font-size: 0.62rem;
+  color: var(--aurora);
+}
+
+.link-quiet {
+  padding: 8px 0;
+  border: none;
+  background: none;
+  color: var(--silver);
+  font-family: var(--body);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.link-quiet:hover {
+  color: #fff;
+}
+
+/* "Sealing as Mike · email · Change" line above the steps */
+.as-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-bottom: 26px;
+  font-size: 0.66rem;
+  color: var(--silver);
+}
+
+.as-who b {
+  color: #fff;
+  font-weight: 400;
+}
+
+.as-who .link-quiet {
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.66rem;
+}
+
+.wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 36px;
+  max-width: 780px;
+  margin-top: 6px;
+}
+
+.wait-orbit {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border: 1px solid rgba(190, 205, 255, 0.25);
+  border-radius: 50%;
+  animation: spin 5s linear infinite;
+}
+
+.wait-orbit::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #c9d3ff 40%, #8f7cff 80%);
+  box-shadow: 0 0 30px rgba(143, 124, 255, 0.8);
+}
+
+.wait-orbit i {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 14px 3px rgba(93, 230, 210, 0.8);
+}
+
+.wait-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8f7cff, #5de6d2);
+  color: #04060f;
+  font-size: 2.4rem;
+  box-shadow: 0 0 40px rgba(93, 230, 210, 0.6);
+  animation: pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+
+.wait h3 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+
+.wait p {
+  max-width: 520px;
+  margin: 0 0 18px;
+  color: var(--silver);
+  line-height: 1.6;
+}
+
+.wait p b {
+  color: #fff;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.wait .wait-tip {
+  font-size: 0.64rem;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+/* ---------- the expanding rings are decoration: they must never block a click ---------- */
+.cf-seal,
+.cf-seal *,
+.cf-pulse {
+  pointer-events: none;
+}
+
+.cf-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.stage .nav-row {
+  position: relative;
+  z-index: 10;
+}

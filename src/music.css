@@ -1,0 +1,73 @@
+/* genre picker inside the music panel */
+.genre-ask {
+  margin: 0 0 8px;
+  font-size: 0.62rem;
+  color: var(--aurora);
+}
+
+.genre-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.genre-chip {
+  padding: 6px 12px;
+  border: 1px solid rgba(190, 205, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(190, 205, 255, 0.05);
+  color: var(--silver);
+  font-family: var(--body);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.genre-chip:hover {
+  border-color: #b9c4ff;
+  color: #fff;
+}
+
+.genre-chip.on {
+  border-color: transparent;
+  background: linear-gradient(135deg, #c9d3ff, #8ff3e1);
+  color: #04060f;
+  font-weight: 700;
+}
+
+.music-credit span {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.music-skip {
+  padding: 4px 10px;
+  border: 1px solid rgba(190, 205, 255, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--silver);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.music-skip:hover {
+  border-color: #b9c4ff;
+  color: #fff;
+}
+
+.music-skip.on {
+  border-color: transparent;
+  background: linear-gradient(135deg, #c9d3ff, #8ff3e1);
+  color: #04060f;
+}
