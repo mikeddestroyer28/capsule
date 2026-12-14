@@ -56,6 +56,22 @@ export const LINES = {
     'Ready when you are. I do enjoy a launch.',
   ],
 
+  step_2_video: [
+    'A video message to the future. Do speak plainly, and try not to blink too much.',
+    'Lights, camera, time travel. Record it, or choose a clip you already have.',
+    'Say it to the person you will be on the day. They will be thrilled, or mortified.',
+  ],
+  step_2_photo: [
+    'Photographs. Choose the ones you will want to see again.',
+    'Pick a few pictures. Future you will love a good look back.',
+    'Photos always age well. Choose with care.',
+  ],
+  step_2_voice: [
+    'A voice note. Do speak up. Future you will want to hear exactly how you sounded.',
+    'Say it out loud, and mean it. Voices age far better than we do.',
+    'Press record when you are ready. I promise not to listen.',
+  ],
+
   idle_0: [
     'No hurry. Your name is all I need.',
     'Still here. Just your name, whenever you like.',
@@ -75,6 +91,32 @@ export const LINES = {
   idle_4: [
     'Whenever you are ready, the launch button awaits.',
     'The capsule is ready. So, I suspect, are you.',
+  ],
+
+  idle_2_video: [
+    'Camera shy? It stays sealed until the day, so nobody will see it before then.',
+    'Take your time. A first take is allowed to be dreadful.',
+  ],
+  idle_2_photo: [
+    'Up to six photos. Choose the ones that matter most.',
+    'No rush. The best pictures are usually the ones you almost skipped.',
+  ],
+  idle_2_voice: [
+    'Nothing to say? Tell them what is on your mind right now. That is enough.',
+    'Take your time. Voice notes are allowed to ramble.',
+  ],
+
+  memory_video: [
+    'Splendid. That is safely in the capsule.',
+    'Marvellous footage. I shall keep it under lock and key.',
+  ],
+  memory_photo: [
+    'A fine choice. Sealed away it goes.',
+    'Lovely picture. It shall wait patiently.',
+  ],
+  memory_voice: [
+    'Lovely. Your voice is sealed away.',
+    'Splendid. I shall guard that recording with my life.',
   ],
 
   prediction_pause: [

@@ -1,0 +1,328 @@
+/* ---------- responsive: phones, tablets, laptops and big screens ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+.app {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the page fits the real visible height on phones (the address bar comes and goes) */
+.seal-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* notches and home bars */
+.nav {
+  padding-top: calc(22px + env(safe-area-inset-top));
+  padding-right: max(36px, env(safe-area-inset-right));
+  padding-left: max(36px, env(safe-area-inset-left));
+}
+
+.nav.scrolled {
+  padding-top: calc(14px + env(safe-area-inset-top));
+}
+
+.music {
+  right: max(28px, env(safe-area-inset-right));
+  bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.music-panel {
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+}
+
+.javas-row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.review-line b {
+  word-break: break-word;
+}
+
+/* ----- laptops and tablets ----- */
+@media (max-width: 1100px) {
+  .stage {
+    max-width: 760px;
+  }
+}
+
+/* ----- phones ----- */
+@media (max-width: 700px) {
+  .nav,
+  .nav.scrolled {
+    padding-right: max(18px, env(safe-area-inset-right));
+    padding-left: max(18px, env(safe-area-inset-left));
+  }
+
+  .seal-page {
+    justify-content: flex-start;
+    padding: 96px 22px 190px;
+  }
+
+  .step-ghost {
+    top: 22%;
+    right: -4vw;
+    font-size: 9rem;
+    opacity: 0.4;
+  }
+
+  .step-kicker {
+    margin-bottom: 14px;
+  }
+
+  .q {
+    font-size: clamp(1.9rem, 9vw, 2.6rem);
+  }
+
+  .q-sub {
+    margin-bottom: 26px;
+    font-size: 1rem;
+  }
+
+  .big-input {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .big-input.area {
+    min-height: 140px;
+    font-size: 1.2rem;
+  }
+
+  .sentence {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+  }
+
+  .nav-row {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 30px;
+  }
+
+  .nav-row .btn-star,
+  .nav-row .btn-ghost {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 54px;
+    text-align: center;
+  }
+
+  .link-back {
+    padding: 12px 0;
+  }
+
+  .constellation {
+    left: 22px;
+    bottom: 28px;
+    width: 150px;
+  }
+
+  .review-line {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .review-line b {
+    font-size: 1.1rem;
+  }
+
+  .tracker {
+    gap: 12px;
+  }
+
+  .tr-line {
+    display: none;
+  }
+
+  .who {
+    gap: 6px 12px;
+  }
+
+  .who .ok {
+    margin-left: 0;
+  }
+
+  .wait {
+    gap: 22px;
+  }
+
+  .wait-orbit,
+  .wait-check {
+    width: 76px;
+    height: 76px;
+  }
+
+  .cf-wrap {
+    justify-content: center;
+    gap: 22px;
+    text-align: center;
+  }
+
+  .cf-seal {
+    width: 140px;
+    height: 140px;
+  }
+
+  .cf-readout {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .mem-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mem-item.audio {
+    grid-column: 1 / -1;
+  }
+
+  .recorder {
+    max-width: 100%;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .photo-grid img {
+    height: 140px;
+  }
+
+  .music {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    align-items: stretch;
+  }
+
+  .music-panel {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 96px);
+  }
+
+  .music-btn {
+    align-self: flex-end;
+  }
+
+  .genre-chip {
+    padding: 8px 13px;
+  }
+
+  .showcase {
+    padding: 110px 18px 100px;
+  }
+
+  .kprints {
+    gap: 26px;
+    padding: 0 4px;
+  }
+
+  .hero-cta {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer {
+    justify-content: center;
+    padding-bottom: 110px;
+    text-align: center;
+  }
+}
+
+/* ----- small phones ----- */
+@media (max-width: 380px) {
+  .q {
+    font-size: 1.8rem;
+  }
+
+  .when-chip {
+    padding: 9px 13px;
+    font-size: 0.88rem;
+  }
+}
+
+/* ----- phones held sideways ----- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .seal-page {
+    justify-content: flex-start;
+    padding-top: 84px;
+    padding-bottom: 120px;
+  }
+
+  .step-ghost,
+  .constellation {
+    display: none;
+  }
+
+  .q-sub {
+    margin-bottom: 20px;
+  }
+
+  .nav-row {
+    margin-top: 24px;
+  }
+
+  .music-panel {
+    max-height: calc(100dvh - 80px);
+  }
+}
+
+/* ----- big screens ----- */
+@media (min-width: 1600px) {
+  .stage {
+    max-width: 1120px;
+  }
+
+  .hero-inner {
+    max-width: 1500px;
+  }
+
+  .kprints {
+    gap: 48px;
+    max-width: 1500px;
+  }
+
+  .kwrap {
+    width: 380px;
+  }
+
+  .kwrap.mid {
+    width: 460px;
+  }
+}
+
+/* ----- fingers instead of a mouse ----- */
+@media (pointer: coarse) {
+  .when-chip,
+  .mem-btn,
+  .genre-chip,
+  .link-quiet,
+  .music-skip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .mem-remove {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* there is no hover on a phone, so show the sealed text instead of hiding it */
+@media (hover: none) {
+  .sealed-text {
+    filter: none;
+    opacity: 1;
+  }
+}

@@ -395,6 +395,9 @@ export default function JavasOrb() {
       say('verified', { priority: 'high' })
     } else if (d.type === 'locked_in') {
       say('locked_in', { priority: 'high' })
+    } else if (d.type === 'memory') {
+      const mk = 'memory_' + (d.kind === 'audio' ? 'voice' : d.kind)
+      schedule('memory', () => trySay(mk, mk, {}, 2), 900)
     }
   }
 
@@ -479,7 +482,7 @@ export default function JavasOrb() {
       const st = S.current
       if (st.blocked || Date.now() - st.lastActivity < IDLE_AFTER) return
       if (st.view === 'seal') {
-        if (st.step <= 4) trySay('idle_' + st.step, 'idle_' + st.step, {}, 0)
+        if (typeof st.step === 'string' || st.step <= 4) trySay('idle_' + st.step, 'idle_' + st.step, {}, 0)
       } else {
         trySay('idle_home', 'idle_home', {}, 0)
       }

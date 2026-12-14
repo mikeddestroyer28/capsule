@@ -4,6 +4,7 @@ import JavasOrb from './JavasOrb'
 import MusicPlayer from './MusicPlayer'
 import Showcase from './Showcase'
 import { PhotoFx, VoiceFx, playFxSound, FX_SECONDS } from './Transitions'
+import { VideoFx, playVideoFxSound, VIDEO_FX_SECONDS } from './VideoFx'
 import { MemoryPicker, uploadMemories, CapsuleOpened, memoryLine, countsLine } from './MediaTools'
 import './App.css'
 import './javas.css'
@@ -11,6 +12,7 @@ import './extras.css'
 import './verify.css'
 import './media.css'
 import './showcase.css'
+import './responsive.css'
 
 // Length of the warp video in seconds (the built-in sound is made to match)
 const WARP_SECONDS = 8
@@ -891,6 +893,16 @@ export default function App() {
     lsSet('capsuleName', name.trim())
   }, [name])
 
+  // Javas: react when a photo, video or voice note is added to the capsule
+  const memCount = useRef(0)
+  useEffect(() => {
+    if (memories.length > memCount.current) {
+      const last = memories[memories.length - 1]
+      if (last) emit('memory', { kind: last.kind })
+    }
+    memCount.current = memories.length
+  }, [memories])
+
   // Javas: tell him when the home page is showing
   useEffect(() => {
     if (ready && view === 'home') emit('home')
@@ -1043,7 +1055,7 @@ export default function App() {
   // (video, photo and voice capsules use step number 99 on the message step, so he stays quiet there)
   useEffect(() => {
     if (view === 'seal' && status !== 'done') {
-      emit('step', { step: step === 2 && kind !== 'prediction' ? 99 : step, name: name.trim() })
+      emit('step', { step: step === 2 && kind !== 'prediction' ? '2_' + kind : step, name: name.trim() })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, step, status, kind])
@@ -1109,7 +1121,7 @@ export default function App() {
     const nextKind = k || 'prediction'
     if (nextKind !== kind) clearMemories()
     setKind(nextKind)
-    const fx = nextKind === 'photo' || nextKind === 'voice' ? nextKind : 'warp'
+    const fx = nextKind === 'photo' || nextKind === 'voice' || nextKind === 'video' ? nextKind : 'warp'
     setWarpKind(fx)
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1133,8 +1145,8 @@ export default function App() {
       // safety net in case the video cannot play
       safetyTimer.current = setTimeout(() => finishWarp(true), (WARP_SECONDS + 3) * 1000)
     } else {
-      stopSound.current = playFxSound(fx)
-      safetyTimer.current = setTimeout(() => finishWarp(false), FX_SECONDS[fx] * 1000)
+      stopSound.current = fx === 'video' ? playVideoFxSound() : playFxSound(fx)
+      safetyTimer.current = setTimeout(() => finishWarp(false), (fx === 'video' ? VIDEO_FX_SECONDS : FX_SECONDS[fx]) * 1000)
     }
   }
 
@@ -2405,6 +2417,7 @@ export default function App() {
         >
           {warpKind === 'photo' && <PhotoFx />}
           {warpKind === 'voice' && <VoiceFx />}
+          {warpKind === 'video' && <VideoFx />}
           {warpKind === 'warp' && (
             <>
               <video
